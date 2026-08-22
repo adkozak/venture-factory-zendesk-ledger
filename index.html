@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    >
+    <meta name="description" content="Merge Zendesk API-token usage reports locally into a dependency ledger. No upload, account, or credentials.">
+    <title>Zendesk Token Dependency Ledger</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#main">Token Dependency Ledger</a>
+      <span id="version" class="version"></span>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Zendesk API-token retirement</p>
+        <h1 id="hero-title">Turn seven-day usage reports into one migration ledger.</h1>
+        <p class="lede">
+          Merge successive Zendesk CSV reports, remove overlaps, group likely integrations, and flag activity blind spots before the 30-day inactivity threshold.
+        </p>
+        <div class="privacy-strip" role="note">
+          <strong>Browser-local by design.</strong>
+          Files are processed on this device. This page has no analytics, upload endpoint, account, or credential field.
+        </div>
+      </section>
+
+      <section class="panel upload-panel" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <div>
+            <p class="step">Step 1</p>
+            <h2 id="upload-title">Add official usage-report CSVs</h2>
+          </div>
+          <button id="sample-button" class="button button--quiet" type="button">Try synthetic sample</button>
+        </div>
+
+        <label id="drop-zone" class="drop-zone" for="report-files">
+          <span class="drop-zone__title">Choose or drop CSV files</span>
+          <span>Multiple overlapping seven-day reports are expected. Up to 50 MB per file and 100 MB combined.</span>
+          <input id="report-files" type="file" accept=".csv,text/csv" multiple>
+        </label>
+
+        <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
+        <div class="actions">
+          <button id="analyze-button" class="button button--primary" type="button" disabled>Build local ledger</button>
+          <button id="clear-button" class="button button--quiet" type="button">Clear</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="scope-grid" aria-label="Tool scope">
+        <article>
+          <p class="step">It does</p>
+          <h2>Assemble evidence</h2>
+          <p>Validates known report columns, deduplicates request rows, patterns numeric endpoint IDs, and exports a reviewable CSV ledger.</p>
+        </article>
+        <article>
+          <p class="step">It does not</p>
+          <h2>Change authentication</h2>
+          <p>It never accepts tokens, creates OAuth clients, edits flows, or claims a workflow is safe to deactivate.</p>
+        </article>
+        <article>
+          <p class="step">You confirm</p>
+          <h2>Ownership and cutover</h2>
+          <p>Use Zendesk and the actual integration owner to verify state, scope, secrets storage, testing, and production cutover.</p>
+        </article>
+      </section>
+
+      <section id="results" class="panel results" aria-labelledby="results-title" hidden>
+        <div class="section-heading section-heading--results">
+          <div>
+            <p class="step">Step 2</p>
+            <h2 id="results-title">Review imported evidence</h2>
+          </div>
+          <div class="actions">
+            <button id="download-ledger" class="button button--primary" type="button">Download ledger CSV</button>
+            <button id="download-receipt" class="button button--quiet" type="button">Download private receipt</button>
+          </div>
+        </div>
+
+        <div id="summary" class="metrics" aria-label="Analysis summary"></div>
+        <div class="warning-box">
+          <h3>Read before acting</h3>
+          <ul id="warnings"></ul>
+        </div>
+
+        <div class="request-box">
+          <h3>Want a persisted ledger across sessions, or the full cutover pack?</h3>
+          <p>
+            This tool keeps no server and no account, so it cannot remember your results itself. If that would help,
+            open a public GitHub issue prefilled with only the aggregate evidence receipt below — never token IDs,
+            URLs, IP addresses, user agents, or identities.
+          </p>
+          <button id="request-ledger" class="button button--primary" type="button">Request the saved ledger (opens GitHub)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Observed token dependencies, ranked by review urgency</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Observed activity</th>
+                <th scope="col">Requests</th>
+                <th scope="col">Methods</th>
+                <th scope="col">Endpoint patterns</th>
+                <th scope="col">Likely clients</th>
+                <th scope="col">Review signal</th>
+              </tr>
+            </thead>
+            <tbody id="token-rows"></tbody>
+          </table>
+        </div>
+        <p class="receipt-note">
+          The optional evidence receipt contains aggregate counts only—never token IDs, URLs, IP addresses, user agents, or identities.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Independent transition utility. Not affiliated with or endorsed by Zendesk.</p>
+      <p>Prototype limits are deliberate: no credentials, no remote processing, no migration guarantee.</p>
+    </footer>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

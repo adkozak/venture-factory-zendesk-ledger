@@ -1,0 +1,4 @@
+Timestamp,Token identifier,Token description,IP address,User agent,Method,URL,Status code,User ID,User email
+2026-07-13T12:04:00Z,tok_31aa,Warehouse ticket sync,198.51.100.22,custom-sync/3.2,PUT,https://example.zendesk.com/api/v2/tickets/10003.json,429,5100,service@example.invalid
+2026-08-18T07:00:00Z,tok_31aa,Warehouse ticket sync,198.51.100.22,custom-sync/3.2,GET,https://example.zendesk.com/api/v2/incremental/tickets.json,200,5100,service@example.invalid
+2026-08-20T09:30:00Z,tok_b771,Contractor webhook,192.0.2.44,legacy-webhook/0.8,POST,https://example.zendesk.com/api/v2/tickets/10999/comments.json,401,6200,contractor@example.invalid

@@ -1,0 +1,5 @@
+Timestamp,Token identifier,Token description,IP address,User agent,Method,URL,Status code,User ID,User email
+2026-07-10T08:10:00Z,tok_8f21,Monthly finance export,203.0.113.10,PowerAutomate/1.0,GET,https://example.zendesk.com/api/v2/tickets/10001.json,200,4821,ops@example.invalid
+2026-07-10T08:11:00Z,tok_8f21,Monthly finance export,203.0.113.10,PowerAutomate/1.0,GET,https://example.zendesk.com/api/v2/tickets/10002.json,200,4821,ops@example.invalid
+2026-07-12T12:00:00Z,tok_31aa,Warehouse ticket sync,198.51.100.22,custom-sync/3.2,POST,https://example.zendesk.com/api/v2/tickets.json,201,5100,service@example.invalid
+2026-07-13T12:04:00Z,tok_31aa,Warehouse ticket sync,198.51.100.22,custom-sync/3.2,PUT,https://example.zendesk.com/api/v2/tickets/10003.json,429,5100,service@example.invalid
