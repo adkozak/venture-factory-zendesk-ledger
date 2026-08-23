@@ -418,6 +418,17 @@ td span {
   line-height: 1.5;
 }
 
+.request-box ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--green-dark);
+  line-height: 1.5;
+}
+
+.request-box li + li {
+  margin-top: 4px;
+}
+
 footer {
   display: flex;
   justify-content: space-between;

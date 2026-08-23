@@ -1,4 +1,4 @@
-export const PRODUCT_VERSION = "0.1.0";
+export const PRODUCT_VERSION = "0.2.0";
 
 export const REQUIRED_FIELDS = ["timestamp", "tokenIdentifier", "method", "url"];
 
@@ -440,8 +440,15 @@ export function buildLedgerRequestUrl(receipt, repoUrl, verifyNowCount = 0) {
   if (!repoUrl) throw new ReportError("A repository URL is required to build a request link.", "MISSING_REPO_URL");
   const title = `Ledger request: ${receipt.token_count} tokens, ${receipt.imported_history_days}-day history`;
   const bodyLines = [
-    "Filed from the Zendesk Token Dependency Ledger tool. This issue intentionally contains only the aggregate",
-    "evidence receipt below (no token IDs, URLs, IP addresses, user agents, or identities).",
+    "Filed from the Zendesk Token Dependency Ledger tool. This is an early-interest request, not a purchase:",
+    "there is no checkout and no payment is collected by opening this issue.",
+    "",
+    "The proposed one-time €19 cutover pack would add a reopenable browser-local project; owner, migration-status,",
+    "and verification tracking; cutover and rollback checklists; before/after report comparison; and an audit-ready export.",
+    "It would not accept credentials, perform the OAuth migration, or certify that a token is safe to deactivate.",
+    "",
+    "This issue intentionally contains only the aggregate evidence receipt below (no token IDs, URLs, IP addresses,",
+    "user agents, or identities).",
     "",
     "```json",
     JSON.stringify(receipt, null, 2),
@@ -450,7 +457,7 @@ export function buildLedgerRequestUrl(receipt, repoUrl, verifyNowCount = 0) {
     `Tokens flagged VERIFY_NOW (30+ days without imported activity): ${verifyNowCount}`,
     "",
     "- [ ] I would like a persisted, cross-session dependency ledger.",
-    "- [ ] I would prepay €19 for the full dependency-ledger and cutover pack.",
+    "- [ ] I would buy the proposed cutover pack for a one-time €19 when checkout and delivery are ready.",
     "",
     "(Delete this line if you prefer not to share it: my rough team size / number of Zendesk integrations is ___.)",
   ];
