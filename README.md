@@ -13,13 +13,13 @@ The prototype:
 - flags incomplete rolling history and activity near or beyond the 30-day inactivity threshold;
 - downloads a spreadsheet-safe ledger and a non-sensitive aggregate evidence receipt.
 
-The live experiment also presents a concrete, proposed one-time €19 cutover pack
+The live experiment also presents a concrete paid cutover pack
 (local project persistence, ownership and migration-status tracking, cutover/rollback
 checklists, before/after report comparison, and an audit-ready export). The existing
-opt-in GitHub issue path measures explicit price-level interest without collecting
-payment or sensitive report values. This is not a checkout or a prepayment; a real
-merchant-of-record checkout is intentionally deferred until an unrelated user signals
-purchase intent.
+opt-in GitHub issue path measures free saved-ledger demand without collecting payment,
+purchase intent, or sensitive report values. The owner-directed introductory plan is
+€9 for the first 10 buyers and €19 afterward. The paid pack is not for sale until the
+downloadable artifact and a real merchant-of-record checkout have both been verified.
 
 It does not accept credentials, call Zendesk, create OAuth clients, change authentication, edit Power Automate packages, or certify that a token is safe to deactivate.
 

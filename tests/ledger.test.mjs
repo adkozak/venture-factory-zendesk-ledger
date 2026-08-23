@@ -105,10 +105,11 @@ test("ledger request URL targets the repository issue tracker and excludes sensi
     assert.equal(decoded.includes(forbidden), false);
   }
   assert.equal(decoded.includes("Tokens flagged VERIFY_NOW"), true);
-  assert.equal(decoded.includes("one-time €19"), true);
   assert.equal(decoded.includes("not a purchase"), true);
-  assert.equal(decoded.includes("no payment is collected"), true);
-  assert.equal(decoded.includes("browser-local project"), true);
+  assert.equal(decoded.includes("no checkout"), true);
+  assert.equal(decoded.includes("purchase-intent question"), true);
+  assert.equal(decoded.includes("one-time €19"), false);
+  assert.equal(decoded.includes("would buy"), false);
 });
 
 test("ledger request URL requires a repository URL", () => {
